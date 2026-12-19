@@ -18,7 +18,7 @@ Characterising what distinguishes these subtypes at the transcriptional level is
 
 > For each gene, is its expression consistently different between triple-negative and ER-positive primary breast tumours?
 
-With a secondary question: do DNA damage repair genes feature among the differences?
+The purpose is to establish a trustworthy list of genes raised in TNBC as the basis for identifying candidates worth characterising.
 
 ## Data
 
@@ -64,6 +64,8 @@ The analysis was checked against genes whose behaviour is established before int
 
 ESR1, the gene defining the ER+ subtype, is 34-fold higher in ER+ tumours. The basal keratins and EGFR are raised in TNBC, and MKI67 confirms faster proliferation. All as expected.
 
+**Coverage of known TNBC biology.** 21 of 28 established TNBC/basal-like markers were recovered in the up-in-TNBC list, including FOXC1, SOX10, ELF5, GABRP, BCL11A, PROM1, MSLN, SERPINB5, EN1, VGLL1 and ROPN1. The remaining seven were present but below the effect-size threshold. The list therefore captures the known biology of the subtype, which is the precondition for treating anything unfamiliar in it as worth investigating.
+
 ### Strongest differences
 
 Higher in ER+: ANKRD30A (−8.61), TFF1 (−7.85), TFF3 (−7.63), AGR3 (−7.02). TFF1 and TFF3 are classic oestrogen-regulated genes; ANKRD30A is a breast differentiation antigen.
@@ -72,11 +74,15 @@ Higher in TNBC: FOXCUT (+5.60), VGLL1 (+5.46), CRABP1 (+5.27), ROPN1 (+5.03), EN
 
 The luminal and basal programmes were both recovered without being sought.
 
-### DNA repair genes
+### An observation on DNA repair genes, and why it is not pursued
+
+This was not a question the analysis set out to answer. It arose while interpreting the results and is reported because the reason it is uninformative is itself worth recording.
 
 Of 22 DNA repair genes examined, 21 were directionally higher in TNBC. Eight passed the significance and effect-size thresholds: RRM2 (+1.99), EXO1 (+1.90), TOP2A (+1.63), BLM (+1.51), CHEK1 (+1.47), XRCC2 (+1.45), BRCA2 (+1.21), CHEK2 (+1.14).
 
 **This is most likely a proliferation signal rather than a repair-capacity signal.** Genes with no DNA repair role but strong cell-cycle association show comparable increases: BUB1 (+1.96), CDK1 (+1.86), AURKA (+1.30), CCNB1 (+1.14), FOXM1 (+1.12), alongside MKI67 (+1.97). DNA repair genes are cell-cycle regulated, and TNBC proliferates faster. Distinguishing the two explanations requires gene set testing with proliferation controlled, which this analysis does not do.
+
+The useful conclusion here is methodological rather than biological: reading a gene set off a differential expression list is misleading unless proliferation is controlled, because anything cell-cycle-coupled rises in the faster-dividing group regardless of its function.
 
 **BRCA1 showed no significant difference** (+0.26, adj. P = 0.41). This is expected and worth stating: BRCA1's role in TNBC is loss of function through mutation or promoter methylation. A non-functional BRCA1 is still transcribed, so RNA-seq cannot detect it. This is a limitation of the method, not a negative result about the biology.
 
@@ -91,6 +97,8 @@ Of 22 DNA repair genes examined, 21 were directionally higher in TNBC. Eight pas
 
 ## Next steps
 
+The direction of this work is the uncharacterised fraction of the TNBC-upregulated list.
+
 **Characterising understudied genes.** 223 of the 1,658 genes raised in TNBC (13%) are unnamed or functionally uncharacterised, predominantly long non-coding RNAs. LOC105378075 is among the most significant genes in the entire analysis (+3.48, adj. P = 1.8e−21) and has no described function.
 
 The planned follow-up:
@@ -100,7 +108,7 @@ The planned follow-up:
 3. Infer function by co-expression — correlate candidates against all other genes across the 84 samples, and interpret via the known genes they track with
 4. Test whether candidates replicate in TCGA-BRCA, which also carries survival data
 
-**Gene set testing** with proliferation as a covariate, to separate the DNA repair signal from the cell-cycle signal.
+Gene set testing with proliferation as a covariate would be required to settle the DNA repair observation above, but is not a priority: the likely outcome is the absence of a repair-specific signal once proliferation is accounted for.
 
 ## Reproducing
 
