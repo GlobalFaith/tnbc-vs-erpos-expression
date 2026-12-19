@@ -1,0 +1,13 @@
+# Data is downloaded from GEO, never committed. See data/README.md
+data/*
+!data/README.md
+
+*.tsv.gz
+*.txt.gz
+
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.pyc
+.DS_Store
